@@ -1,0 +1,24 @@
+# MockCard chaos run on every push. Author: Arixeva Labs <hello@arixevalabs.com>
+#
+# The offline tests (SequentialDuplicateTest, ConcurrentDuplicateTest) need nothing. MockCardChaosTest
+# runs a real MockCard run when the secrets below exist, and is skipped otherwise.
+name: Payment webhooks
+
+on: [push, pull_request]
+
+jobs:
+  chaos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+      - run: composer install --no-interaction --prefer-dist
+      - run: cp .env.example .env && php artisan key:generate
+      - name: Tests, including the MockCard chaos run
+        run: php artisan test
+        env:
+          MOCKCARD_API_KEY: ${{ secrets.MOCKCARD_API_KEY }} # a CI key
+          MOCKCARD_PROJECT_ID: ${{ vars.MOCKCARD_PROJECT_ID }}
+          STRIPE_WEBHOOK_SECRET: ${{ secrets.STRIPE_TEST_WEBHOOK_SECRET }} # same test secret as the project
