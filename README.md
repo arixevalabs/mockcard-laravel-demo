@@ -101,3 +101,6 @@ Set `MOCKCARD_PROBE_SECRET` to the project's probe secret.
 | `database/migrations/2026_11_10_000001_create_orders_table.php` | `orders` and `processed_webhook_events` |
 | `tests/Support/StripeEventFactory.php` | Stripe-signed events and the `duplicate` delivery plan |
 | `tests/Support/ServesApp.php` | Serves the app with several workers for real concurrency |
+
+Using Node or Express? See [mockcard-node-demo](https://github.com/arixevalabs/mockcard-node-demo).
+Next.js? See [mockcard-nextjs-demo](https://github.com/arixevalabs/mockcard-nextjs-demo).
