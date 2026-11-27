@@ -35,6 +35,9 @@ row rolls back so the gateway's retry is processed normally. On MySQL or Postgre
 
 ## Run it
 
+Requires **PHP 8.2 to 8.5**. Laravel 12 doesn't support PHP 8.6 yet; Laravel 13 support is coming in the
+next release of `mockcard/laravel`.
+
 ```sh
 composer install
 cp .env.example .env && php artisan key:generate
